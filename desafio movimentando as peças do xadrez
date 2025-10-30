@@ -1,0 +1,82 @@
+#include <stdio.h>
+
+int main() {
+    printf("=== SIMULAÇÃO DE MOVIMENTOS DE XADREZ ===\n\n");
+    
+    // Constantes para o número de casas a serem movidas
+    const int MOVIMENTO_TORRE = 5;
+    const int MOVIMENTO_BISPO = 5;
+    const int MOVIMENTO_RAINHA = 8;
+    
+    // =============================================
+    // 1. TORRE - Movimento horizontal usando FOR
+    // =============================================
+    printf("1. MOVIMENTO DA TORRE\n");
+    printf("Movendo %d casas para a DIREITA:\n", MOVIMENTO_TORRE);
+    
+    // A Torre se move em linha reta horizontal ou vertical
+    // Usaremos estrutura FOR para movimento controlado
+    for (int casa = 1; casa <= MOVIMENTO_TORRE; casa++) {
+        printf("  Casa %d: Direita\n", casa);
+    }
+    printf("Torre chegou ao destino!\n\n");
+    
+    // =============================================
+    // 2. BISPO - Movimento diagonal usando WHILE
+    // =============================================
+    printf("2. MOVIMENTO DO BISPO\n");
+    printf("Movendo %d casas na diagonal CIMA-DIREITA:\n", MOVIMENTO_BISPO);
+    
+    // O Bispo se move apenas na diagonal
+    // Usaremos estrutura WHILE para movimento condicional
+    int casa_bispo = 1;
+    while (casa_bispo <= MOVIMENTO_BISPO) {
+        printf("  Casa %d: Cima, Direita\n", casa_bispo);
+        casa_bispo++; // Incrementa o contador
+    }
+    printf("Bispo chegou ao destino!\n\n");
+    
+    // =============================================
+    // 3. RAINHA - Movimento horizontal usando DO-WHILE
+    // =============================================
+    printf("3. MOVIMENTO DA RAINHA\n");
+    printf("Movendo %d casas para a ESQUERDA:\n", MOVIMENTO_RAINHA);
+    
+    // A Rainha se move em todas as direções (horizontal, vertical, diagonal)
+    // Usaremos estrutura DO-WHILE para garantir pelo menos uma execução
+    int casa_rainha = 1;
+    do {
+        printf("  Casa %d: Esquerda\n", casa_rainha);
+        casa_rainha++; // Incrementa o contador
+    } while (casa_rainha <= MOVIMENTO_RAINHA);
+    printf("Rainha chegou ao destino!\n\n");
+    
+    // =============================================
+    // BÔNUS: Demonstração adicional dos três movimentos
+    // =============================================
+    printf("=== DEMONSTRAÇÃO ADICIONAL ===\n\n");
+    
+    // Demonstração com diferentes direções
+    printf("TORRE movendo 3 casas para CIMA (usando FOR):\n");
+    for (int i = 1; i <= 3; i++) {
+        printf("  Casa %d: Cima\n", i);
+    }
+    
+    printf("\nBISPO movendo 4 casas na diagonal BAIXO-ESQUERDA (usando WHILE):\n");
+    int contador = 1;
+    while (contador <= 4) {
+        printf("  Casa %d: Baixo, Esquerda\n", contador);
+        contador++;
+    }
+    
+    printf("\nRAINHA movendo 2 casas para BAIXO (usando DO-WHILE):\n");
+    int cont = 1;
+    do {
+        printf("  Casa %d: Baixo\n", cont);
+        cont++;
+    } while (cont <= 2);
+    
+    printf("\n=== FIM DA SIMULAÇÃO ===\n");
+    
+    return 0;
+}
